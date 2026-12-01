@@ -145,7 +145,7 @@ Run these read-only checks during `*reviewcode`:
 ```bash
 node scripts/review-code.mjs --json
 npm run lint
-npx tsc --noEmit
+npm run typecheck
 ```
 
 *(When working tree is clean and auditing the full codebase, run `node scripts/review-code.mjs --all --json`.)*

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start -p 4000",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "review": "node scripts/review-code.mjs",
     "prepare": "node scripts/install-git-hooks.mjs"
   },

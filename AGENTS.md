@@ -16,7 +16,7 @@ Whenever the user writes `*reviewcode` (with optional scope such as `staged`, `a
 2. Run mechanical & static checks (read-only):
    - `node scripts/review-code.mjs --json` (or `--all --json` if the working tree has no changes or the user asks for a full check; `--staged --json`, `--pr <n> --json`, or `--base <ref> --json` when requested).
    - `npm run lint`
-   - `npx tsc --noEmit`
+   - `npm run typecheck` (runs `next typegen && tsc --noEmit`)
 3. Read the changed/relevant files and perform the full senior-developer judgment review (correctness, Next.js 16 App Router patterns, React 19 hydration safety, Three.js performance, security, accessibility, duplication, TypeScript strictness, formatting).
 4. Output the structured Review-Code report (`Summary`, `Findings table`, `Checks`, `Verdict`). **Report only** — do not edit, stage, commit, or push code unless the user explicitly asks to fix the issues.
 
