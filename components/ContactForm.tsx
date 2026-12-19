@@ -12,14 +12,18 @@ const RECIPIENT_EMAIL = "sithavan2311@gmail.com";
 
 function validateForm(name: string, email: string, message: string): FormErrors {
   const errors: FormErrors = {};
-  if (name.trim().length < 2) {
-    errors.name = "Please enter your name (at least 2 characters).";
+  const trimmedName = name.trim();
+  const trimmedEmail = email.trim();
+  const trimmedMessage = message.trim();
+
+  if (trimmedName.length < 2 || trimmedName.length > 100) {
+    errors.name = "Please enter your name (2 to 100 characters).";
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+  if (trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
     errors.email = "Please enter a valid email address.";
   }
-  if (message.trim().length < 10) {
-    errors.message = "Please enter a short message (at least 10 characters).";
+  if (trimmedMessage.length < 10 || trimmedMessage.length > 1500) {
+    errors.message = "Please enter a short message (10 to 1500 characters).";
   }
   return errors;
 }
@@ -28,8 +32,10 @@ export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [company, setCompany] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<{ kind: "info" | "error"; text: string } | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ kind: "success" | "info" | "error"; text: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
   const buildMailtoHref = () => {
@@ -40,7 +46,15 @@ export default function ContactForm() {
     return `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const triggerMailtoFallback = (reasonText: string) => {
+    window.location.href = buildMailtoHref();
+    setStatus({
+      kind: "info",
+      text: `${reasonText} Your default email application was opened with a draft to ${RECIPIENT_EMAIL}, or you can copy the message below.`,
+    });
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setCopied(false);
 
@@ -50,17 +64,50 @@ export default function ContactForm() {
     if (Object.keys(validationErrors).length > 0) {
       setStatus({
         kind: "error",
-        text: "Please fix the highlighted fields before opening your email client.",
+        text: "Please fix the highlighted fields before submitting.",
       });
       return;
     }
 
-    const mailtoHref = buildMailtoHref();
-    window.location.href = mailtoHref;
-    setStatus({
-      kind: "info",
-      text: `Your default email application was triggered with a draft to ${RECIPIENT_EMAIL}. Because no server-side email backend is configured on this site, please send the draft from your email client or copy the message below.`,
-    });
+    setSubmitting(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message, company }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; fallback?: string; error?: string }
+        | null;
+
+      if (response.ok && payload?.ok) {
+        setName("");
+        setEmail("");
+        setMessage("");
+        setStatus({
+          kind: "success",
+          text: `Your message was sent to ${RECIPIENT_EMAIL}. Thank you for reaching out.`,
+        });
+        return;
+      }
+
+      if (response.status === 503 || response.status === 404 || response.status === 405 || payload?.fallback === "mailto") {
+        triggerMailtoFallback("Server email delivery is not configured on this environment.");
+        return;
+      }
+
+      setStatus({
+        kind: "error",
+        text: payload?.error || "Unable to send your message right now. Please try emailing directly.",
+      });
+    } catch {
+      triggerMailtoFallback("Could not reach the server endpoint.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopyFallback = async () => {
@@ -82,10 +129,11 @@ export default function ContactForm() {
 
   return (
     <div className="interactive-card rounded-xl border border-sky-200/80 bg-white p-6">
-      <h3 className="text-lg font-semibold text-sky-800">Compose Email Inquiry</h3>
+      <h3 className="text-lg font-semibold text-sky-800">Send an Inquiry</h3>
       <p className="mt-1 text-sm text-slate-600">
-        This site does not have a backend mail server configured. Submitting validates your message and opens a
-        pre-filled email draft to{" "}
+        Validates your message and submits via{" "}
+        <code className="rounded bg-sky-50 px-1 py-0.5 text-xs text-sky-900">/api/contact</code> when configured, or
+        opens a pre-filled email draft to{" "}
         <a
           href={`mailto:${RECIPIENT_EMAIL}`}
           className="interactive-link inline-block rounded font-medium text-sky-700 underline underline-offset-2 hover:text-sky-800"
@@ -96,6 +144,19 @@ export default function ContactForm() {
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="contact-company">Company</label>
+          <input
+            id="contact-company"
+            name="company"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
+        </div>
+
         <div>
           <label htmlFor="contact-name" className="block text-sm font-medium text-slate-800">
             Your Name
@@ -106,6 +167,7 @@ export default function ContactForm() {
             type="text"
             autoComplete="name"
             required
+            maxLength={100}
             value={name}
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(errors.name)}
@@ -130,6 +192,7 @@ export default function ContactForm() {
             type="email"
             autoComplete="email"
             required
+            maxLength={254}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(errors.email)}
@@ -153,6 +216,7 @@ export default function ContactForm() {
             name="message"
             required
             rows={4}
+            maxLength={1500}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             aria-invalid={Boolean(errors.message)}
@@ -170,9 +234,10 @@ export default function ContactForm() {
         <div className="flex flex-wrap gap-3 pt-1">
           <button
             type="submit"
-            className="interactive-btn inline-flex items-center justify-center rounded-lg border border-sky-700 bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:border-sky-800 hover:bg-sky-800 active:bg-sky-900"
+            disabled={submitting}
+            className="interactive-btn inline-flex items-center justify-center rounded-lg border border-sky-700 bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:border-sky-800 hover:bg-sky-800 active:bg-sky-900 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Open Email Draft
+            {submitting ? "Sending..." : "Send / Open Draft"}
           </button>
           <button
             type="button"
@@ -189,7 +254,9 @@ export default function ContactForm() {
             className={`rounded-md border px-3.5 py-2.5 text-sm ${
               status.kind === "error"
                 ? "border-red-300 bg-red-50 text-red-900"
-                : "border-sky-200 bg-sky-50 text-slate-900"
+                : status.kind === "success"
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+                  : "border-sky-200 bg-sky-50 text-slate-900"
             }`}
           >
             {status.text}
