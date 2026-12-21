@@ -18,6 +18,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sithavan-portfolio-next-one.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Sithavan S | Jr Software Engineer & Freelancer",
     template: "%s | Sithavan S",
