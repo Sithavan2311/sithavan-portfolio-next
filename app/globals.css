@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f8fbff;
   --surface: #ffffff;
-  --surface-soft: #f0f9ff;
+  --surface-soft: #f0f6ff;
   --foreground: #1e293b;
-  --heading: #075985;
+  --heading: #0f294a;
+  --navy: #0c1f3d;
   --muted: #475569;
-  --border: #e0f2fe;
-  --accent: #0369a1;
-  --accent-hover: #075985;
-  --accent-soft: #f0f9ff;
-  --accent-border: #bae6fd;
+  --border: #dbeafe;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-border: #bfdbfe;
 }
 
 @theme inline {
@@ -37,12 +38,56 @@ body {
 }
 
 ::selection {
-  background: #e0f2fe;
-  color: #0c4a6e;
+  background: #dbeafe;
+  color: #0f294a;
 }
 
 .section-anchor {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 4.5rem;
+}
+
+/* Subtle 3D geometric ambient backdrop */
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 58, 138, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 138, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+}
+
+.ambient-plane-a {
+  transform: perspective(1000px) rotateX(18deg) rotateY(-22deg) rotateZ(8deg);
+  animation: ambientFloatA 18s ease-in-out infinite;
+}
+
+.ambient-plane-b {
+  transform: perspective(1000px) rotateX(-14deg) rotateY(20deg) rotateZ(-10deg);
+  animation: ambientFloatB 22s ease-in-out infinite;
+}
+
+.ambient-ring {
+  transform: perspective(1000px) rotateX(34deg) rotateY(-12deg);
+  animation: ambientFloatA 24s ease-in-out infinite reverse;
+}
+
+@keyframes ambientFloatA {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateX(18deg) rotateY(-22deg) rotateZ(8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(21deg) rotateY(-18deg) rotateZ(10deg) translate3d(0, -10px, 8px);
+  }
+}
+
+@keyframes ambientFloatB {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateX(-14deg) rotateY(20deg) rotateZ(-10deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-11deg) rotateY(16deg) rotateZ(-8deg) translate3d(0, 10px, 6px);
+  }
 }
 
 /* Smooth, subtle scroll transition for connected sections */
@@ -62,7 +107,7 @@ body {
   transform: translateY(0);
 }
 
-/* Gentle 3D depth on selected 2D elements (buttons & cards only; no scenes or continuous motion) */
+/* Tactile 3D buttons, links & layered cards */
 .interactive-btn,
 .interactive-link,
 .interactive-card,
@@ -75,7 +120,10 @@ body {
 
 .interactive-btn {
   transform: perspective(700px) translate3d(0, 0, 0);
-  box-shadow: 0 1px 2px rgba(7, 89, 133, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 4px rgba(12, 31, 61, 0.12),
+    0 6px 14px -4px rgba(29, 78, 216, 0.14);
   transition:
     transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 150ms ease,
@@ -87,8 +135,10 @@ body {
 }
 
 .interactive-btn:active {
-  transform: perspective(700px) translate3d(0, 1px, -2px) scale(0.975) rotateX(-1.5deg);
-  box-shadow: 0 1px 2px rgba(7, 89, 133, 0.12);
+  transform: perspective(700px) translate3d(0, 1.5px, -2px) scale(0.975);
+  box-shadow:
+    inset 0 1px 2px rgba(12, 31, 61, 0.14),
+    0 1px 2px rgba(12, 31, 61, 0.12);
 }
 
 .interactive-btn:focus-visible,
@@ -103,71 +153,118 @@ body {
     transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 140ms ease,
     color 140ms ease,
+    box-shadow 140ms ease,
     outline-color 150ms ease,
     outline-offset 150ms ease;
 }
 
 .interactive-link:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
 }
 
 .interactive-card,
 .interactive-card-link {
-  --tilt-x: 1.2deg;
+  --tilt-x: 0.9deg;
   --tilt-y: 0deg;
-  transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --glare-x: 50%;
+  --glare-y: 0%;
+  position: relative;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.94) 100%);
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 20px -10px rgba(15, 41, 74, 0.1);
   transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms ease,
+    transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 190ms ease,
     border-color 160ms ease,
     background-color 160ms ease,
     outline-color 150ms ease,
     outline-offset 150ms ease;
 }
 
+.interactive-card-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--glare-x) var(--glare-y),
+    rgba(147, 197, 253, 0.18),
+    transparent 65%
+  );
+  transition: opacity 180ms ease;
+}
+
 .interactive-card:active {
-  transform: perspective(900px) translate3d(0, 0, -3px) scale(0.99) rotateX(-1deg);
+  transform: perspective(1000px) translate3d(0, 0, -2px) scale(0.992);
   border-color: var(--accent-border);
-  box-shadow: 0 2px 6px rgba(7, 89, 133, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(15, 41, 74, 0.08);
 }
 
 .interactive-card-link:active {
-  transform: perspective(900px) translate3d(0, 0, -3px) scale(0.985) rotateX(-1.2deg);
-  border-color: #7dd3fc;
-  box-shadow: 0 2px 6px rgba(7, 89, 133, 0.08);
+  transform: perspective(1000px) translate3d(0, 0, -2px) scale(0.988);
+  border-color: #93c5fd;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 6px rgba(15, 41, 74, 0.08);
+}
+
+.nav-item-3d {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(15, 41, 74, 0.05);
+}
+
+.nav-item-3d-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px -4px rgba(29, 78, 216, 0.22);
 }
 
 @media (hover: hover) {
   .interactive-btn:hover {
-    transform: perspective(700px) translate3d(0, -2px, 6px) rotateX(2deg);
+    transform: perspective(700px) translate3d(0, -2px, 6px) rotateX(1.5deg);
     box-shadow:
-      0 10px 20px -6px rgba(7, 89, 133, 0.16),
-      0 4px 8px -2px rgba(3, 105, 161, 0.1);
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 22px -6px rgba(15, 41, 74, 0.22),
+      0 4px 10px -2px rgba(29, 78, 216, 0.16);
   }
 
   .interactive-btn:active {
-    transform: perspective(700px) translate3d(0, 1px, -2px) scale(0.975) rotateX(-1.5deg);
-    box-shadow: 0 1px 2px rgba(7, 89, 133, 0.12);
+    transform: perspective(700px) translate3d(0, 1.5px, -2px) scale(0.975);
+    box-shadow:
+      inset 0 1px 2px rgba(12, 31, 61, 0.14),
+      0 1px 2px rgba(12, 31, 61, 0.12);
   }
 
   .interactive-card:hover,
   .interactive-card-link:hover {
-    transform: perspective(900px) translate3d(0, -3px, 10px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    border-color: #7dd3fc;
+    transform: perspective(1000px) translate3d(0, -3px, 10px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    border-color: #93c5fd;
     box-shadow:
-      0 14px 28px -8px rgba(7, 89, 133, 0.11),
-      0 4px 12px -3px rgba(3, 105, 161, 0.08);
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 18px 34px -12px rgba(15, 41, 74, 0.16),
+      0 6px 14px -4px rgba(29, 78, 216, 0.1);
+  }
+
+  .interactive-card-tilt:hover::after {
+    opacity: 1;
   }
 
   .interactive-card:active {
-    transform: perspective(900px) translate3d(0, 0, -3px) scale(0.99) rotateX(-1deg);
-    box-shadow: 0 2px 6px rgba(7, 89, 133, 0.08);
+    transform: perspective(1000px) translate3d(0, 0, -2px) scale(0.992);
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.08);
   }
 
   .interactive-card-link:active {
-    transform: perspective(900px) translate3d(0, 0, -3px) scale(0.985) rotateX(-1.2deg);
-    box-shadow: 0 2px 6px rgba(7, 89, 133, 0.08);
+    transform: perspective(1000px) translate3d(0, 0, -2px) scale(0.988);
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.08);
   }
 }
 
@@ -189,6 +286,10 @@ body {
     transform: none !important;
   }
 
+  .ambient-shape {
+    animation: none !important;
+  }
+
   .interactive-btn,
   .interactive-btn:hover,
   .interactive-btn:active,
@@ -207,6 +308,7 @@ body {
   header,
   footer,
   nav[aria-label="Page sequence"],
+  .ambient-backdrop,
   .no-print {
     display: none !important;
   }

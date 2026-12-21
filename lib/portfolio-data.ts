@@ -30,6 +30,8 @@ export interface ProjectItem {
   technologies: string[];
   contributions: string[];
   availabilityNote: string;
+  liveDemoUrl?: string;
+  githubUrl?: string;
 }
 
 export interface EducationItem {
@@ -80,6 +82,7 @@ export const PROFILE = {
     "Freelance Playwright & Postman QA automation",
   ],
   hasResumePdf: false,
+  resumePdfPath: "/Sithavan_S_Resume.pdf",
 } as const;
 
 export const EXPERIENCES: ExperienceItem[] = [

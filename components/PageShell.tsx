@@ -28,7 +28,7 @@ export default function PageShell({
         <div className="mb-6">
           <Link
             href="/"
-            className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-sky-700 hover:text-sky-800 active:text-sky-900"
+            className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-blue-700 hover:text-[#0f294a]"
           >
             <span aria-hidden="true">←</span>
             <span>Back to Home</span>
@@ -36,11 +36,11 @@ export default function PageShell({
         </div>
       )}
 
-      <div className="border-b border-sky-200/80 pb-6">
+      <div className="border-b border-blue-200/80 pb-6">
         {eyebrow && (
-          <p className="text-xs font-semibold tracking-wider text-sky-700 uppercase">{eyebrow}</p>
+          <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">{eyebrow}</p>
         )}
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-sky-800 sm:text-4xl">{title}</h1>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#0f294a] sm:text-4xl">{title}</h1>
         {subtitle && <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-slate-600">{subtitle}</p>}
       </div>
 

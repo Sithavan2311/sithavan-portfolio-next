@@ -128,15 +128,15 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="interactive-card rounded-xl border border-sky-200/80 bg-white p-6">
-      <h3 className="text-lg font-semibold text-sky-800">Send an Inquiry</h3>
+    <div className="interactive-card rounded-2xl border border-blue-200/80 p-6">
+      <h3 className="text-lg font-semibold text-[#0f294a]">Send an Inquiry</h3>
       <p className="mt-1 text-sm text-slate-600">
         Validates your message and submits via{" "}
-        <code className="rounded bg-sky-50 px-1 py-0.5 text-xs text-sky-900">/api/contact</code> when configured, or
+        <code className="rounded bg-blue-50 px-1 py-0.5 text-xs text-[#0f294a]">/api/contact</code> when configured, or
         opens a pre-filled email draft to{" "}
         <a
           href={`mailto:${RECIPIENT_EMAIL}`}
-          className="interactive-link inline-block rounded font-medium text-sky-700 underline underline-offset-2 hover:text-sky-800"
+          className="interactive-link inline-block rounded font-medium text-blue-700 underline underline-offset-2 hover:text-[#0f294a]"
         >
           {RECIPIENT_EMAIL}
         </a>
@@ -235,14 +235,14 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="interactive-btn inline-flex items-center justify-center rounded-lg border border-sky-700 bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:border-sky-800 hover:bg-sky-800 active:bg-sky-900 disabled:cursor-not-allowed disabled:opacity-60"
+            className="interactive-btn inline-flex items-center justify-center rounded-lg border border-blue-800 bg-gradient-to-b from-blue-700 to-[#0f294a] px-4 py-2.5 text-sm font-semibold text-white hover:from-blue-600 hover:to-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Sending..." : "Send / Open Draft"}
           </button>
           <button
             type="button"
             onClick={handleCopyFallback}
-            className="interactive-btn inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-900 active:bg-sky-100"
+            className="interactive-btn inline-flex items-center justify-center rounded-lg border border-blue-200 bg-gradient-to-b from-white to-blue-50/70 px-4 py-2.5 text-sm font-semibold text-[#0f294a] hover:border-blue-300 hover:to-blue-100/70"
           >
             {copied ? "Copied Details" : "Copy Email & Message"}
           </button>

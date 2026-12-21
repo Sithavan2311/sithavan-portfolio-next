@@ -3,9 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-const MAX_TILT_DEG = 1.5;
-
-function applyPointerTilt(event: React.PointerEvent<HTMLElement>) {
+function applyPointerTilt(event: React.PointerEvent<HTMLElement>, maxTiltDeg: number) {
   if (event.pointerType !== "mouse") return;
   if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
@@ -18,33 +16,43 @@ function applyPointerTilt(event: React.PointerEvent<HTMLElement>) {
   const px = (event.clientX - rect.left) / rect.width - 0.5;
   const py = (event.clientY - rect.top) / rect.height - 0.5;
 
-  const rotateX = (-py * 2 * MAX_TILT_DEG).toFixed(2);
-  const rotateY = (px * 2 * MAX_TILT_DEG).toFixed(2);
+  const rotateX = (-py * 2 * maxTiltDeg).toFixed(2);
+  const rotateY = (px * 2 * maxTiltDeg).toFixed(2);
+  const glareX = ((px + 0.5) * 100).toFixed(1);
+  const glareY = ((py + 0.5) * 100).toFixed(1);
 
   target.style.setProperty("--tilt-x", `${rotateX}deg`);
   target.style.setProperty("--tilt-y", `${rotateY}deg`);
+  target.style.setProperty("--glare-x", `${glareX}%`);
+  target.style.setProperty("--glare-y", `${glareY}%`);
 }
 
 function resetPointerTilt(event: React.PointerEvent<HTMLElement>) {
   const target = event.currentTarget;
-  target.style.setProperty("--tilt-x", "1.2deg");
+  target.style.setProperty("--tilt-x", "0.9deg");
   target.style.setProperty("--tilt-y", "0deg");
+  target.style.setProperty("--glare-x", "50%");
+  target.style.setProperty("--glare-y", "0%");
 }
 
 interface DepthCardProps {
   as?: "div" | "article" | "section" | "aside" | "li";
+  tilt?: boolean;
   className?: string;
   children: ReactNode;
 }
 
-export function DepthCard({ as = "div", className = "", children }: DepthCardProps) {
+export function DepthCard({ as = "div", tilt = false, className = "", children }: DepthCardProps) {
   const Tag = as;
+  const maxTilt = tilt ? 2.6 : 1.3;
+  const tiltClass = tilt ? "interactive-card-tilt" : "";
+
   return (
     <Tag
-      onPointerMove={applyPointerTilt}
+      onPointerMove={(event) => applyPointerTilt(event, maxTilt)}
       onPointerLeave={resetPointerTilt}
       onPointerCancel={resetPointerTilt}
-      className={className}
+      className={`${tiltClass} ${className}`.trim()}
     >
       {children}
     </Tag>
@@ -61,7 +69,7 @@ export function DepthLinkCard({ href, className = "", children }: DepthLinkCardP
   return (
     <Link
       href={href}
-      onPointerMove={applyPointerTilt}
+      onPointerMove={(event) => applyPointerTilt(event, 1.5)}
       onPointerLeave={resetPointerTilt}
       onPointerCancel={resetPointerTilt}
       className={className}
