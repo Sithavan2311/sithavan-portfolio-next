@@ -129,6 +129,16 @@ export default function IntroView() {
 
       {/* 3D Entry Cards to Explore Portfolio Sections */}
       <section aria-labelledby="intro-sections-heading" className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
+        <div className="mb-8 flex justify-center">
+          <Link
+            href="/portfolio"
+            className="interactive-btn inline-flex items-center justify-center gap-2 rounded-full border border-blue-800 bg-gradient-to-b from-blue-700 to-[#0f294a] px-7 py-3 text-sm font-semibold text-white hover:from-blue-600 hover:to-blue-900"
+          >
+            <span>Explore Full Portfolio</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
         <div className="border-b border-blue-200/70 pb-4">
           <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">Portfolio Overview</p>
           <h2 id="intro-sections-heading" className="mt-1 text-2xl font-bold tracking-tight text-[#0f294a]">
@@ -188,16 +198,6 @@ export default function IntroView() {
               Structured resume summary ready to review or print/save as PDF.
             </p>
           </DepthLinkCard>
-        </div>
-
-        <div className="mt-8 flex justify-center">
-          <Link
-            href="/portfolio"
-            className="interactive-btn inline-flex items-center justify-center gap-2 rounded-full border border-blue-800 bg-gradient-to-b from-blue-700 to-[#0f294a] px-7 py-3 text-sm font-semibold text-white hover:from-blue-600 hover:to-blue-900"
-          >
-            <span>Explore Full Portfolio</span>
-            <span aria-hidden="true">→</span>
-          </Link>
         </div>
       </section>
     </div>
