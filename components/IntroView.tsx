@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { DepthCard, DepthLinkCard } from "@/components/DepthCard";
-import { EDUCATION, EXPERIENCES, PROFILE, PROJECTS } from "@/lib/portfolio-data";
+import { EXPERIENCES, PROFILE, PROJECTS } from "@/lib/portfolio-data";
 
 export default function IntroView() {
   const freelanceRole = EXPERIENCES[0];
@@ -62,21 +62,6 @@ export default function IntroView() {
                   View Resume
                 </Link>
               </div>
-
-              <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-white/15 pt-5 sm:grid-cols-3">
-                <div>
-                  <dt className="text-[11px] font-semibold tracking-wider text-sky-200 uppercase">Industry</dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-white">8 mos @ Qiaben Technologies</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-semibold tracking-wider text-sky-200 uppercase">Freelance</dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-white">Playwright &amp; Postman QA</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-semibold tracking-wider text-sky-200 uppercase">Education</dt>
-                  <dd className="mt-0.5 text-sm font-semibold text-white">{EDUCATION[0].title}</dd>
-                </div>
-              </dl>
             </div>
 
             <div className="lg:col-span-5">
