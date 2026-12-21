@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { DepthCard, DepthLinkCard } from "@/components/DepthCard";
+import IntroHeroCanvas from "@/components/IntroHeroCanvas";
 import ScrollReveal from "@/components/ScrollReveal";
 import {
   AboutSectionBody,
@@ -31,34 +33,28 @@ function SectionBand({
   eyebrow,
   title,
   subtitle,
-  tone,
   nextHref,
   nextLabel,
   standaloneHref,
   children,
 }: SectionBandProps) {
-  const bandClass =
-    tone === "blue"
-      ? "section-anchor border-y border-blue-100/90 bg-blue-50/45 backdrop-blur-[2px]"
-      : "section-anchor bg-white/75 backdrop-blur-[2px]";
-
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className={bandClass}>
+    <section id={id} aria-labelledby={`${id}-heading`} className="section-anchor border-t border-sky-300/15">
       <ScrollReveal className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-blue-200/70 pb-5">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-sky-300/20 pb-5">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
+            <p className="text-xs font-semibold tracking-wider text-sky-300 uppercase">
               {step} · {eyebrow}
             </p>
-            <h2 id={`${id}-heading`} className="mt-1 text-2xl font-bold tracking-tight text-[#0f294a] sm:text-3xl">
+            <h2 id={`${id}-heading`} className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               {title}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">{subtitle}</p>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">{subtitle}</p>
           </div>
           {standaloneHref && (
             <Link
               href={standaloneHref}
-              className="interactive-link rounded-md px-2 py-1 text-xs font-semibold text-blue-700 hover:text-[#0f294a]"
+              className="interactive-link rounded-md px-2 py-1 text-xs font-semibold text-sky-300 hover:text-white"
             >
               Open standalone page →
             </Link>
@@ -68,10 +64,10 @@ function SectionBand({
         {children}
 
         {nextHref && nextLabel && (
-          <div className="mt-10 flex justify-end border-t border-blue-100 pt-5">
+          <div className="mt-10 flex justify-end border-t border-sky-300/15 pt-5">
             <a
               href={nextHref}
-              className="interactive-link inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold text-blue-700 hover:text-[#0f294a]"
+              className="interactive-link inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold text-sky-300 hover:text-white"
             >
               <span>Continue to {nextLabel}</span>
               <span aria-hidden="true">↓</span>
@@ -89,38 +85,36 @@ export default function HomeView() {
 
   return (
     <div>
-      {/* 01 · Home / Introduction (Full-Width Split Reference Hero) */}
+      {/* 01 · Home / Introduction (Unified Deep Navy Hero with Aurora Wave) */}
       <section
         id="home"
         aria-labelledby="home-heading"
-        className="section-anchor relative w-full overflow-hidden border-b border-blue-900/20 bg-gradient-to-br from-[#071327] via-[#0f294a] to-[#1e3a8a] text-white shadow-[0_24px_56px_-18px_rgba(12,31,61,0.45)]"
+        className="section-anchor intro-stage-enter relative w-full overflow-hidden border-b border-sky-300/15 bg-gradient-to-br from-[#071327] via-[#0f294a] to-[#1e3a8a] text-white"
       >
+        <Suspense fallback={null}>
+          <IntroHeroCanvas />
+        </Suspense>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-radial from-sky-400/30 via-blue-500/10 to-transparent blur-3xl"
+          className="intro-glow-drift pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-radial from-sky-400/30 via-blue-500/10 to-transparent blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-radial from-blue-400/25 via-indigo-500/10 to-transparent blur-3xl"
+          className="intro-glow-drift pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-radial from-blue-400/25 via-indigo-500/10 to-transparent blur-3xl"
         />
 
         <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium text-sky-100 backdrop-blur-xs">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true" />
-                  <span>{PROFILE.availability}</span>
-                </p>
-
-                <h1 id="home-heading" className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                <h1 id="home-heading" className="intro-rise-1 text-4xl font-bold tracking-tight text-white sm:text-5xl">
                   {PROFILE.name}
                 </h1>
-                <p className="mt-2 text-lg font-semibold text-sky-200 sm:text-xl">{PROFILE.headline}</p>
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-blue-100/90 sm:text-base">
+                <p className="intro-rise-2 mt-2 text-lg font-semibold text-sky-200 sm:text-xl">{PROFILE.headline}</p>
+                <p className="intro-rise-3 mt-4 max-w-xl text-sm leading-relaxed text-blue-100/90 sm:text-base">
                   {PROFILE.intro}
                 </p>
 
-                <div className="mt-7 flex flex-wrap gap-3">
+                <div className="intro-rise-4 mt-7 flex flex-wrap gap-3">
                   <a
                     href="#contact"
                     className="interactive-btn inline-flex items-center justify-center gap-1.5 rounded-full border border-sky-300/60 bg-gradient-to-b from-sky-400 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:from-sky-300 hover:to-blue-500"
@@ -161,7 +155,7 @@ export default function HomeView() {
               <div className="lg:col-span-5">
                 <DepthCard
                   tilt
-                  className="interactive-card-tilt relative rounded-2xl border border-white/20 bg-gradient-to-b from-white/15 to-white/5 p-6 text-white shadow-[0_24px_48px_-14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-md"
+                  className="interactive-card-tilt relative rounded-2xl border border-white/20 !bg-none bg-gradient-to-b from-white/15 to-white/5 p-6 text-white shadow-[0_24px_48px_-14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-md"
                 >
                   <div className="flex items-center justify-between border-b border-white/15 pb-4">
                     <div className="flex items-center gap-3">
@@ -210,8 +204,8 @@ export default function HomeView() {
 
       {/* 3D Showcase Strip / Quick Navigation */}
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <h2 className="text-lg font-semibold tracking-tight text-[#0f294a]">Quick Showcase</h2>
-            <p className="mt-1 text-sm text-slate-600">
+        <h2 className="text-lg font-semibold tracking-tight text-white">Quick Showcase</h2>
+            <p className="mt-1 text-sm text-slate-300">
               Jump directly to work history, documented projects, resume, or contact details.
             </p>
 
@@ -257,10 +251,10 @@ export default function HomeView() {
               </DepthLinkCard>
             </div>
 
-          <div className="mt-10 flex justify-end border-t border-blue-100 pt-5">
+          <div className="mt-10 flex justify-end border-t border-sky-300/15 pt-5">
             <a
               href="#about"
-              className="interactive-link inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold text-blue-700 hover:text-[#0f294a]"
+              className="interactive-link inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold text-sky-300 hover:text-white"
             >
               <span>Continue to About Me</span>
               <span aria-hidden="true">↓</span>

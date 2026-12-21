@@ -129,42 +129,44 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className="relative mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-blue-200/90 bg-white/92 px-3 py-2 shadow-[0_12px_30px_-12px_rgba(12,31,61,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md sm:px-4"
+        className="relative mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-sky-300/25 bg-[#0a1d3b]/85 px-3 py-2 shadow-[0_14px_34px_-10px_rgba(2,6,23,0.65),inset_0_1px_0_rgba(147,197,253,0.22)] backdrop-blur-md sm:px-4"
       >
         <Link
           href="/"
-          className="interactive-link inline-flex items-center gap-2 rounded-full bg-[#0f294a] px-3.5 py-1.5 text-xs font-bold tracking-wide text-white uppercase hover:bg-blue-800"
+          className="interactive-link inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-[#102b54] px-3.5 py-1.5 text-xs font-bold tracking-wide text-white uppercase hover:bg-blue-800"
         >
           <span className="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
           <span>{PROFILE.name}</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {desktopRoutes.map((route) => {
-            const active = route.href === activeRoute.href;
-            const destination = getSectionHref(route.id);
-            return (
-              <li key={route.href}>
-                <Link
-                  href={destination}
-                  aria-current={active ? "page" : undefined}
-                  className={`interactive-link rounded-full px-3 py-1.5 text-xs font-semibold ${
-                    active
-                      ? "bg-blue-50 text-[#0f294a] ring-1 ring-blue-200"
-                      : "text-slate-700 hover:bg-blue-50/70 hover:text-[#0f294a]"
-                  }`}
-                >
-                  {route.label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        {pathname !== "/" && (
+          <ul className="hidden items-center gap-1 md:flex">
+            {desktopRoutes.map((route) => {
+              const active = route.href === activeRoute.href;
+              const destination = getSectionHref(route.id);
+              return (
+                <li key={route.href}>
+                  <Link
+                    href={destination}
+                    aria-current={active ? "page" : undefined}
+                    className={`interactive-link rounded-full px-3 py-1.5 text-xs font-semibold ${
+                      active
+                        ? "bg-sky-400/20 text-white ring-1 ring-sky-300/40"
+                        : "text-slate-200 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    {route.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
 
         <div className="flex items-center gap-2">
           <Link
             href="/portfolio#contact"
-            className="interactive-btn hidden items-center justify-center rounded-full border border-blue-800 bg-gradient-to-b from-blue-700 to-[#0f294a] px-4 py-1.5 text-xs font-semibold text-white hover:from-blue-600 hover:to-blue-900 sm:inline-flex"
+            className="interactive-btn hidden items-center justify-center rounded-full border border-sky-300/50 bg-gradient-to-b from-sky-400 to-blue-600 px-4 py-1.5 text-xs font-semibold text-white hover:from-sky-300 hover:to-blue-500 sm:inline-flex"
           >
             Contact Me
           </Link>
@@ -176,10 +178,10 @@ export default function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="site-nav-menu"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="interactive-btn inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-gradient-to-b from-white to-blue-50/80 px-3 py-1.5 text-xs font-semibold text-[#0f294a] hover:border-blue-300"
+            className="interactive-btn inline-flex items-center gap-1.5 rounded-full border border-sky-300/30 bg-[#12315e]/85 px-3 py-1.5 text-xs font-semibold text-white hover:border-sky-300/60"
           >
             <span>{menuOpen ? "Close" : "Menu"}</span>
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 text-blue-700">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 text-sky-300">
               {menuOpen ? (
                 <path
                   fillRule="evenodd"
@@ -207,11 +209,11 @@ export default function Navbar() {
             <aside
               id="site-nav-menu"
               aria-label="Side navigation menu"
-              className="fixed right-3 top-[74px] z-50 w-[min(21rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-blue-200/90 bg-gradient-to-b from-white to-slate-50/95 p-3 shadow-[0_24px_48px_-14px_rgba(12,31,61,0.3),inset_0_1px_0_rgba(255,255,255,0.95)] sm:right-6"
+              className="fixed right-3 top-[74px] z-50 w-[min(21rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-sky-300/25 bg-gradient-to-b from-[#0e2447]/95 to-[#071327]/95 p-3 text-white shadow-[0_24px_48px_-14px_rgba(2,6,23,0.75),inset_0_1px_0_rgba(147,197,253,0.22)] backdrop-blur-xl sm:right-6"
             >
-              <div className="mb-2.5 flex items-center justify-between border-b border-blue-100 px-2 pb-2">
-                <span className="text-xs font-semibold tracking-wider text-blue-800 uppercase">Navigation</span>
-                <span className="text-xs text-slate-500">{NAV_ROUTES.length} sections</span>
+              <div className="mb-2.5 flex items-center justify-between border-b border-sky-300/15 px-2 pb-2">
+                <span className="text-xs font-semibold tracking-wider text-sky-300 uppercase">Navigation</span>
+                <span className="text-xs text-slate-300">{NAV_ROUTES.length} sections</span>
               </div>
               <ul className="space-y-1.5">
                 {NAV_ROUTES.map((route) => {
@@ -225,16 +227,16 @@ export default function Navbar() {
                         onClick={() => setOpenForPath(null)}
                         className={`interactive-link flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-medium ${
                           active
-                            ? "nav-item-3d-active border-blue-300 bg-gradient-to-r from-blue-50 to-sky-50 text-[#0f294a]"
-                            : "nav-item-3d border-slate-200/80 bg-white text-slate-700 hover:border-blue-200 hover:bg-blue-50/70 hover:text-[#0f294a]"
+                            ? "nav-item-3d-active border-sky-300/50 bg-sky-400/20 text-white"
+                            : "nav-item-3d border-sky-300/15 bg-white/5 text-slate-200 hover:border-sky-300/40 hover:bg-white/10 hover:text-white"
                         }`}
                       >
                         <div>
                           <p className="font-semibold">{route.label}</p>
-                          <p className="text-xs text-slate-500">{route.description}</p>
+                          <p className="text-xs text-slate-300">{route.description}</p>
                         </div>
                         {active && (
-                          <span className="rounded-md bg-blue-700 px-2 py-0.5 text-[11px] font-semibold text-white">
+                          <span className="rounded-md bg-sky-400 px-2 py-0.5 text-[11px] font-semibold text-slate-950">
                             Active
                           </span>
                         )}

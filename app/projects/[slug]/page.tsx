@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DepthCard } from "@/components/DepthCard";
+import MaskedLine from "@/components/MaskedLine";
 import PageShell from "@/components/PageShell";
 import ProjectActionLinks from "@/components/ProjectActionLinks";
 import { PROJECTS } from "@/lib/portfolio-data";
@@ -43,14 +44,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <div className="mb-6 flex flex-wrap gap-4">
         <Link
           href="/portfolio#projects"
-          className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-blue-700 hover:text-[#0f294a]"
+          className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-sky-300 hover:text-white"
         >
           <span aria-hidden="true">←</span>
           <span>Back to Projects Section</span>
         </Link>
         <Link
           href="/projects"
-          className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-slate-600 hover:text-blue-700"
+          className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-slate-300 hover:text-sky-300"
         >
           <span>All Projects</span>
         </Link>
@@ -59,7 +60,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <DepthCard tilt className="interactive-card space-y-6 rounded-2xl border border-blue-200/80 p-6">
         <div>
           <h2 className="text-base font-semibold text-[#0f294a]">Overview</h2>
-          <p className="mt-2 text-base leading-relaxed text-slate-700">{project.summary}</p>
+          <MaskedLine auto delayMs={120}>
+            <p className="mt-2 text-base leading-relaxed text-slate-700">{project.summary}</p>
+          </MaskedLine>
         </div>
 
         <div>
@@ -79,10 +82,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div>
           <h2 className="text-base font-semibold text-[#0f294a]">Contributions</h2>
           <ul className="mt-2.5 space-y-2.5">
-            {project.contributions.map((point) => (
+            {project.contributions.map((point, idx) => (
               <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700" aria-hidden="true" />
-                <span>{point}</span>
+                <MaskedLine as="span" auto delayMs={200 + idx * 160}>
+                  {point}
+                </MaskedLine>
               </li>
             ))}
           </ul>

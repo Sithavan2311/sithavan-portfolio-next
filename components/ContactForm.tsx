@@ -173,7 +173,7 @@ export default function ContactForm() {
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
             placeholder="e.g. Priya Sharma"
-            className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-700 focus:outline-2 focus:outline-sky-700"
+            className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-2 focus:outline-blue-700"
           />
           {errors.name && (
             <p id="contact-name-error" role="alert" className="mt-1 text-xs font-medium text-red-700">
@@ -198,7 +198,7 @@ export default function ContactForm() {
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
             placeholder="e.g. priya@company.com"
-            className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-700 focus:outline-2 focus:outline-sky-700"
+            className="mt-1.5 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-2 focus:outline-blue-700"
           />
           {errors.email && (
             <p id="contact-email-error" role="alert" className="mt-1 text-xs font-medium text-red-700">
@@ -222,7 +222,7 @@ export default function ContactForm() {
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "contact-message-error" : undefined}
             placeholder="Hi Sithavan, I would like to discuss a Junior Software Engineer, QA Automation, or freelance project..."
-            className="mt-1.5 w-full resize-y rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-700 focus:outline-2 focus:outline-sky-700"
+            className="mt-1.5 w-full resize-y rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-700 focus:outline-2 focus:outline-blue-700"
           />
           {errors.message && (
             <p id="contact-message-error" role="alert" className="mt-1 text-xs font-medium text-red-700">

@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Suspense } from "react";
-import AmbientBackdrop from "@/components/AmbientBackdrop";
-import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import ThreeDBackground from "@/components/ThreeDBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -59,13 +55,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#f8fbff] text-slate-800">
-        <Suspense fallback={<AmbientBackdrop />}>
-          <ThreeDBackground />
-        </Suspense>
+      <body className="flex min-h-full flex-col bg-gradient-to-b from-[#071327] via-[#0c2042] to-[#08162d] text-slate-100">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#0f294a] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-sky-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
         >
           Skip to main content
         </a>
@@ -73,7 +66,6 @@ export default function RootLayout({
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        <Footer />
       </body>
     </html>
   );

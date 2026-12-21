@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import { DepthCard } from "@/components/DepthCard";
+import MaskedLine from "@/components/MaskedLine";
 import PrintButton from "@/components/PrintButton";
 import ProjectActionLinks from "@/components/ProjectActionLinks";
 import {
@@ -16,19 +17,21 @@ export function AboutSectionBody({ contactHref = "/contact" }: { contactHref?: s
   return (
     <div className="grid gap-8 lg:grid-cols-3">
       <DepthCard className="interactive-card space-y-4 rounded-2xl border border-blue-200/80 p-6 lg:col-span-2">
-        {PROFILE.aboutParagraphs.map((paragraph) => (
-          <p key={paragraph} className="text-base leading-relaxed text-slate-700">
+        {PROFILE.aboutParagraphs.map((paragraph, idx) => (
+          <MaskedLine key={paragraph} as="p" delayMs={idx * 160} className="text-base leading-relaxed text-slate-700">
             {paragraph}
-          </p>
+          </MaskedLine>
         ))}
 
         <div className="border-t border-blue-100 pt-5">
           <h3 className="text-sm font-semibold tracking-wide text-[#0f294a] uppercase">Core Areas</h3>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {PROFILE.coreAreas.map((area) => (
+            {PROFILE.coreAreas.map((area, idx) => (
               <li key={area} className="flex items-start gap-2.5 text-sm text-slate-700">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700" aria-hidden="true" />
-                <span>{area}</span>
+                <MaskedLine as="span" delayMs={240 + idx * 80}>
+                  {area}
+                </MaskedLine>
               </li>
             ))}
           </ul>
@@ -104,10 +107,12 @@ export function ExperienceSectionBody() {
           </div>
 
           <ul className="mt-5 space-y-2.5">
-            {exp.responsibilities.map((item) => (
+            {exp.responsibilities.map((item, idx) => (
               <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-700" aria-hidden="true" />
-                <span>{item}</span>
+                <MaskedLine as="span" delayMs={idx * 160}>
+                  {item}
+                </MaskedLine>
               </li>
             ))}
           </ul>
@@ -129,10 +134,12 @@ export function SkillsSectionBody() {
           <h3 className="text-lg font-semibold text-[#0f294a]">{group.area}</h3>
           <p className="mt-1 text-sm text-slate-600">{group.summary}</p>
           <ul className="mt-4 divide-y divide-blue-100">
-            {group.items.map((item) => (
+            {group.items.map((item, idx) => (
               <li key={item.name} className="py-2.5 first:pt-0 last:pb-0">
-                <p className="text-sm font-semibold text-slate-900">{item.name}</p>
-                {item.context && <p className="mt-0.5 text-xs text-slate-600">{item.context}</p>}
+                <MaskedLine delayMs={idx * 110}>
+                  <p className="text-sm font-semibold text-slate-900">{item.name}</p>
+                  {item.context && <p className="mt-0.5 text-xs text-slate-600">{item.context}</p>}
+                </MaskedLine>
               </li>
             ))}
           </ul>
@@ -160,8 +167,12 @@ export function ProjectsSectionBody() {
               <span className="text-xs text-slate-600">{project.context}</span>
             </div>
 
-            <h3 className="mt-2 text-xl font-semibold text-[#0f294a]">{project.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">{project.summary}</p>
+            <MaskedLine delayMs={100}>
+              <h3 className="mt-2 text-xl font-semibold text-[#0f294a]">{project.title}</h3>
+            </MaskedLine>
+            <MaskedLine delayMs={220}>
+              <p className="mt-2 text-sm leading-relaxed text-slate-700">{project.summary}</p>
+            </MaskedLine>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
               {project.technologies.map((tech) => (
@@ -200,14 +211,18 @@ export function EducationSectionBody() {
               </span>
               <span className="text-sm font-semibold text-blue-700">{item.period}</span>
             </div>
-            <h3 className="mt-3 text-lg font-semibold text-[#0f294a]">{item.title}</h3>
-            <p className="mt-0.5 text-sm font-medium text-slate-800">{item.institution}</p>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-700">{item.detail}</p>
+            <MaskedLine delayMs={100}>
+              <h3 className="mt-3 text-lg font-semibold text-[#0f294a]">{item.title}</h3>
+              <p className="mt-0.5 text-sm font-medium text-slate-800">{item.institution}</p>
+            </MaskedLine>
+            <MaskedLine delayMs={240}>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-700">{item.detail}</p>
+            </MaskedLine>
           </DepthCard>
         ))}
       </div>
 
-      <p className="mt-6 rounded-xl border border-blue-200/80 bg-white/90 px-5 py-4 text-sm text-slate-700">
+      <p className="interactive-card mt-6 rounded-xl border border-blue-200/80 px-5 py-4 text-sm text-slate-700">
         No separate third-party certifications are listed in the current profile data; Qspiders is listed accurately as
         a training program.
       </p>
@@ -224,7 +239,7 @@ export function ResumeSectionBody({
 }) {
   return (
     <>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-200/80 bg-gradient-to-r from-blue-50/80 to-white px-5 py-4 text-sm text-slate-900 shadow-xs">
+      <div className="interactive-card mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue-200/80 px-5 py-4 text-sm text-slate-900">
         <p className="max-w-xl">
           {PROFILE.hasResumePdf ? (
             <>

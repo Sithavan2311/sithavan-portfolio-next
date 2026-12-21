@@ -65,16 +65,16 @@ export default function ThreeDBackground() {
     });
 
     const wireBlueMat = new THREE.MeshStandardMaterial({
-      color: 0x3b82f6,
-      emissive: 0x1e40af,
-      emissiveIntensity: 0.25,
+      color: 0x60a5fa,
+      emissive: 0x1d4ed8,
+      emissiveIntensity: 0.35,
       wireframe: true,
       transparent: true,
-      opacity: 0.24,
+      opacity: 0.28,
     });
 
     const glassNavyMat = new THREE.MeshStandardMaterial({
-      color: 0x1e40af,
+      color: 0x2563eb,
       roughness: 0.18,
       metalness: 0.65,
       transparent: true,
@@ -82,20 +82,20 @@ export default function ThreeDBackground() {
     });
 
     const softSkyMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
+      color: 0x7dd3fc,
       roughness: 0.25,
       metalness: 0.4,
       wireframe: true,
       transparent: true,
-      opacity: 0.25,
+      opacity: 0.3,
     });
 
     const cubeMat = new THREE.MeshStandardMaterial({
-      color: 0x0f294a,
+      color: 0x1d4ed8,
       roughness: 0.25,
       metalness: 0.5,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.22,
     });
 
     // Right-side layered 3D centerpiece
@@ -134,10 +134,10 @@ export default function ThreeDBackground() {
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     const particleMat = new THREE.PointsMaterial({
-      color: 0x2563eb,
-      size: 0.085,
+      color: 0x7dd3fc,
+      size: 0.095,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.48,
     });
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);

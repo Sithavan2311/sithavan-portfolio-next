@@ -28,7 +28,7 @@ export default function PageShell({
         <div className="mb-6">
           <Link
             href="/"
-            className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-blue-700 hover:text-[#0f294a]"
+            className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-sky-300 hover:text-white"
           >
             <span aria-hidden="true">←</span>
             <span>Back to Home</span>
@@ -36,35 +36,33 @@ export default function PageShell({
         </div>
       )}
 
-      <div className="border-b border-blue-200/80 pb-6">
+      <div className="border-b border-sky-300/20 pb-6">
         {eyebrow && (
-          <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">{eyebrow}</p>
+          <p className="text-xs font-semibold tracking-wider text-sky-300 uppercase">{eyebrow}</p>
         )}
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#0f294a] sm:text-4xl">{title}</h1>
-        {subtitle && <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-slate-600">{subtitle}</p>}
+        <h1 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h1>
+        {subtitle && <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-slate-300">{subtitle}</p>}
       </div>
 
       <div className="mt-8">{children}</div>
 
       <nav
         aria-label="Page sequence"
-        className="mt-14 grid grid-cols-1 gap-3 border-t border-slate-200 pt-8 sm:grid-cols-2"
+        className="mt-14 grid grid-cols-1 gap-3 border-t border-sky-300/15 pt-8 sm:grid-cols-2"
       >
         <div>
           {prev ? (
             <DepthLinkCard
               href={prev.href}
-              className="interactive-card-link flex flex-col rounded-lg border border-slate-200 bg-white px-4 py-3 text-left hover:bg-sky-50/40 active:bg-sky-50"
+              className="interactive-card-link flex flex-col rounded-xl border border-blue-200/80 px-4 py-3 text-left"
             >
               <span className="text-xs font-medium text-slate-600">Previous Page</span>
-              <span className="mt-0.5 text-sm font-semibold text-slate-900">
-                ← {prev.label}
-              </span>
+              <span className="mt-0.5 text-sm font-semibold text-[#0f294a]">← {prev.label}</span>
             </DepthLinkCard>
           ) : (
             <div
               aria-disabled="true"
-              className="flex flex-col rounded-lg border border-slate-200 bg-slate-100/80 px-4 py-3 text-left text-slate-500"
+              className="flex flex-col rounded-xl border border-sky-300/15 bg-white/5 px-4 py-3 text-left text-slate-400"
             >
               <span className="text-xs font-medium">Previous Page</span>
               <span className="mt-0.5 text-sm font-medium">Start of portfolio</span>
@@ -76,17 +74,15 @@ export default function PageShell({
           {next ? (
             <DepthLinkCard
               href={next.href}
-              className="interactive-card-link flex flex-col rounded-lg border border-slate-200 bg-white px-4 py-3 text-left hover:bg-sky-50/40 active:bg-sky-50 sm:text-right"
+              className="interactive-card-link flex flex-col rounded-xl border border-blue-200/80 px-4 py-3 text-left sm:text-right"
             >
               <span className="text-xs font-medium text-slate-600">Next Page</span>
-              <span className="mt-0.5 text-sm font-semibold text-slate-900">
-                {next.label} →
-              </span>
+              <span className="mt-0.5 text-sm font-semibold text-[#0f294a]">{next.label} →</span>
             </DepthLinkCard>
           ) : (
             <div
               aria-disabled="true"
-              className="flex flex-col rounded-lg border border-slate-200 bg-slate-100/80 px-4 py-3 text-left text-slate-500 sm:text-right"
+              className="flex flex-col rounded-xl border border-sky-300/15 bg-white/5 px-4 py-3 text-left text-slate-400 sm:text-right"
             >
               <span className="text-xs font-medium">Next Page</span>
               <span className="mt-0.5 text-sm font-medium">End of portfolio</span>
