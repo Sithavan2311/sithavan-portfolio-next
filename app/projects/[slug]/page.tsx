@@ -42,7 +42,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     >
       <div className="mb-6 flex flex-wrap gap-4">
         <Link
-          href="/#projects"
+          href="/portfolio#projects"
           className="interactive-link inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-sm font-medium text-blue-700 hover:text-[#0f294a]"
         >
           <span aria-hidden="true">←</span>

@@ -29,7 +29,7 @@ function applyPointerTilt(event: React.PointerEvent<HTMLElement>, maxTiltDeg: nu
 
 function resetPointerTilt(event: React.PointerEvent<HTMLElement>) {
   const target = event.currentTarget;
-  target.style.setProperty("--tilt-x", "0.9deg");
+  target.style.setProperty("--tilt-x", "1.1deg");
   target.style.setProperty("--tilt-y", "0deg");
   target.style.setProperty("--glare-x", "50%");
   target.style.setProperty("--glare-y", "0%");
@@ -44,7 +44,7 @@ interface DepthCardProps {
 
 export function DepthCard({ as = "div", tilt = false, className = "", children }: DepthCardProps) {
   const Tag = as;
-  const maxTilt = tilt ? 2.6 : 1.3;
+  const maxTilt = tilt ? 4.0 : 1.9;
   const tiltClass = tilt ? "interactive-card-tilt" : "";
 
   return (
@@ -69,7 +69,7 @@ export function DepthLinkCard({ href, className = "", children }: DepthLinkCardP
   return (
     <Link
       href={href}
-      onPointerMove={(event) => applyPointerTilt(event, 1.5)}
+      onPointerMove={(event) => applyPointerTilt(event, 2.4)}
       onPointerLeave={resetPointerTilt}
       onPointerCancel={resetPointerTilt}
       className={className}

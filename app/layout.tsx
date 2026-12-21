@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import AmbientBackdrop from "@/components/AmbientBackdrop";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import ThreeDBackground from "@/components/ThreeDBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -54,7 +56,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#f8fbff] text-slate-800">
-        <AmbientBackdrop />
+        <Suspense fallback={<AmbientBackdrop />}>
+          <ThreeDBackground />
+        </Suspense>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#0f294a] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

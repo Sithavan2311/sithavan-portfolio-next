@@ -16,25 +16,40 @@ export default function ScrollReveal({
     if (!el) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
+    if (prefersReducedMotion) {
+      el.classList.remove("scroll-reveal-above", "scroll-reveal-below");
+      el.classList.add("scroll-reveal-visible");
       return;
     }
 
-    el.classList.add("scroll-reveal-pending");
+    const setVisibility = (visible: boolean, top: number) => {
+      if (visible) {
+        el.classList.remove("scroll-reveal-above", "scroll-reveal-below");
+        el.classList.add("scroll-reveal-visible");
+        return;
+      }
+
+      el.classList.remove("scroll-reveal-visible");
+      if (top < 0) {
+        el.classList.add("scroll-reveal-above");
+        el.classList.remove("scroll-reveal-below");
+      } else {
+        el.classList.add("scroll-reveal-below");
+        el.classList.remove("scroll-reveal-above");
+      }
+    };
+
+    const rect = el.getBoundingClientRect();
+    const initiallyVisible = rect.top < window.innerHeight * 0.94 && rect.bottom > 0;
+    setVisibility(initiallyVisible, rect.top);
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            el.classList.remove("scroll-reveal-pending");
-            el.classList.add("scroll-reveal-visible");
-            observer.disconnect();
-          }
+          setVisibility(entry.isIntersecting, entry.boundingClientRect.top);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.03, rootMargin: "-4% 0px -4% 0px" }
     );
 
     observer.observe(el);

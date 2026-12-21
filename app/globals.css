@@ -90,21 +90,26 @@ body {
   }
 }
 
-/* Smooth, subtle scroll transition for connected sections */
+/* Bidirectional smooth scroll transition for connected sections */
 .scroll-reveal {
   transition:
-    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.scroll-reveal-pending {
+.scroll-reveal-below {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translate3d(0, 22px, 0) scale(0.99);
+}
+
+.scroll-reveal-above {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(0.99);
 }
 
 .scroll-reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* Tactile 3D buttons, links & layered cards */
@@ -164,17 +169,18 @@ body {
 
 .interactive-card,
 .interactive-card-link {
-  --tilt-x: 0.9deg;
+  --tilt-x: 1.1deg;
   --tilt-y: 0deg;
   --glare-x: 50%;
   --glare-y: 0%;
   position: relative;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 251, 255, 0.94) 100%);
-  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 249, 255, 0.94) 100%);
+  transform: perspective(950px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 20px -10px rgba(15, 41, 74, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 12px 28px -12px rgba(12, 31, 61, 0.16);
   transition:
     transform 190ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 190ms ease,
@@ -245,12 +251,12 @@ body {
 
   .interactive-card:hover,
   .interactive-card-link:hover {
-    transform: perspective(1000px) translate3d(0, -3px, 10px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    border-color: #93c5fd;
+    transform: perspective(950px) translate3d(0, -5px, 16px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    border-color: #60a5fa;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 1),
-      0 18px 34px -12px rgba(15, 41, 74, 0.16),
-      0 6px 14px -4px rgba(29, 78, 216, 0.1);
+      0 24px 44px -14px rgba(12, 31, 61, 0.22),
+      0 10px 20px -6px rgba(29, 78, 216, 0.14);
   }
 
   .interactive-card-tilt:hover::after {
@@ -281,7 +287,8 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  .scroll-reveal-pending {
+  .scroll-reveal-above,
+  .scroll-reveal-below {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -309,6 +316,7 @@ body {
   footer,
   nav[aria-label="Page sequence"],
   .ambient-backdrop,
+  .three-bg-canvas,
   .no-print {
     display: none !important;
   }

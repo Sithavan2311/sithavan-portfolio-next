@@ -1,5 +1,5 @@
-import HomeView from "@/components/HomeView";
+import IntroView from "@/components/IntroView";
 
 export default function HomePage() {
-  return <HomeView />;
+  return <IntroView />;
 }

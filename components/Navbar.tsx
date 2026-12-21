@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { NAV_ROUTES, PROFILE } from "@/lib/portfolio-data";
 
+const DESKTOP_PILL_IDS = new Set(["home", "about", "experience", "skills", "projects", "resume"]);
+
 function isRouteActive(pathname: string, href: string, activeSectionId: string | null): boolean {
-  if (pathname === "/" || pathname === "/portfolio") {
+  if (pathname === "/portfolio") {
     if (activeSectionId) {
       const target = NAV_ROUTES.find((route) => route.id === activeSectionId);
       return target ? target.href === href : href === "/";
@@ -21,7 +23,7 @@ function isRouteActive(pathname: string, href: string, activeSectionId: string |
 
 export default function Navbar() {
   const pathname = usePathname();
-  const isScrollHome = pathname === "/" || pathname === "/portfolio";
+  const isScrollHome = pathname === "/portfolio";
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
@@ -111,70 +113,101 @@ export default function Navbar() {
   };
 
   const navVisible = menuOpen || !hiddenOnScroll;
+  const desktopRoutes = NAV_ROUTES.filter((route) => DESKTOP_PILL_IDS.has(route.id));
+
+  const getSectionHref = (routeId: string) => {
+    if (routeId === "home") return pathname === "/portfolio" ? "/portfolio#home" : "/";
+    return `/portfolio#${routeId}`;
+  };
 
   return (
     <header
       ref={containerRef}
-      className={`sticky top-0 z-40 border-b border-blue-100/90 bg-white/90 shadow-[0_6px_20px_-12px_rgba(15,41,74,0.16)] backdrop-blur-md transition-transform duration-300 ease-out ${
+      className={`sticky top-0 z-40 px-3 pt-3 transition-transform duration-300 ease-out sm:px-6 ${
         navVisible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <nav aria-label="Primary" className="relative mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
-        <div className="flex items-center gap-3">
-          <Link
-            href={isScrollHome ? "#home" : "/"}
-            className="interactive-link inline-block rounded-md px-1.5 py-1 text-base font-bold tracking-tight text-[#0f294a] hover:text-blue-700 active:text-blue-900"
-          >
-            {PROFILE.name}
-          </Link>
-          <span className="hidden text-xs font-medium text-blue-700 sm:inline" aria-hidden="true">
-            / {activeRoute.label}
-          </span>
-        </div>
-
-        <button
-          ref={toggleRef}
-          type="button"
-          onClick={toggleMenu}
-          aria-expanded={menuOpen}
-          aria-controls="site-nav-menu"
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="interactive-btn inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-gradient-to-b from-white to-blue-50/70 px-3.5 py-1.5 text-sm font-semibold text-[#0f294a] hover:border-blue-300 hover:to-blue-100/70"
+      <nav
+        aria-label="Primary"
+        className="relative mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full border border-blue-200/90 bg-white/92 px-3 py-2 shadow-[0_12px_30px_-12px_rgba(12,31,61,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-md sm:px-4"
+      >
+        <Link
+          href="/"
+          className="interactive-link inline-flex items-center gap-2 rounded-full bg-[#0f294a] px-3.5 py-1.5 text-xs font-bold tracking-wide text-white uppercase hover:bg-blue-800"
         >
-          <span>{menuOpen ? "Close" : "Menu"}</span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            className="h-4 w-4 text-blue-700"
+          <span className="h-2 w-2 rounded-full bg-sky-400" aria-hidden="true" />
+          <span>{PROFILE.name}</span>
+        </Link>
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {desktopRoutes.map((route) => {
+            const active = route.href === activeRoute.href;
+            const destination = getSectionHref(route.id);
+            return (
+              <li key={route.href}>
+                <Link
+                  href={destination}
+                  aria-current={active ? "page" : undefined}
+                  className={`interactive-link rounded-full px-3 py-1.5 text-xs font-semibold ${
+                    active
+                      ? "bg-blue-50 text-[#0f294a] ring-1 ring-blue-200"
+                      : "text-slate-700 hover:bg-blue-50/70 hover:text-[#0f294a]"
+                  }`}
+                >
+                  {route.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <Link
+            href="/portfolio#contact"
+            className="interactive-btn hidden items-center justify-center rounded-full border border-blue-800 bg-gradient-to-b from-blue-700 to-[#0f294a] px-4 py-1.5 text-xs font-semibold text-white hover:from-blue-600 hover:to-blue-900 sm:inline-flex"
           >
-            {menuOpen ? (
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
-            ) : (
-              <path
-                fillRule="evenodd"
-                d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                clipRule="evenodd"
-              />
-            )}
-          </svg>
-        </button>
+            Contact Me
+          </Link>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={toggleMenu}
+            aria-expanded={menuOpen}
+            aria-controls="site-nav-menu"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="interactive-btn inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-gradient-to-b from-white to-blue-50/80 px-3 py-1.5 text-xs font-semibold text-[#0f294a] hover:border-blue-300"
+          >
+            <span>{menuOpen ? "Close" : "Menu"}</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5 text-blue-700">
+              {menuOpen ? (
+                <path
+                  fillRule="evenodd"
+                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                  clipRule="evenodd"
+                />
+              ) : (
+                <path
+                  fillRule="evenodd"
+                  d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                  clipRule="evenodd"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
 
         {menuOpen && (
           <>
             <div
               aria-hidden="true"
               onClick={() => setOpenForPath(null)}
-              className="fixed inset-0 top-[61px] z-40 bg-[#0c1f3d]/20 backdrop-blur-[2px]"
+              className="fixed inset-0 top-[68px] z-40 bg-[#0c1f3d]/25 backdrop-blur-[2px]"
             />
             <aside
               id="site-nav-menu"
               aria-label="Side navigation menu"
-              className="fixed right-3 top-[69px] z-50 w-[min(21rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-5.25rem)] overflow-y-auto rounded-2xl border border-blue-200/90 bg-gradient-to-b from-white to-slate-50/95 p-3 shadow-[0_24px_48px_-14px_rgba(12,31,61,0.28),inset_0_1px_0_rgba(255,255,255,0.95)] sm:right-6"
+              className="fixed right-3 top-[74px] z-50 w-[min(21rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl border border-blue-200/90 bg-gradient-to-b from-white to-slate-50/95 p-3 shadow-[0_24px_48px_-14px_rgba(12,31,61,0.3),inset_0_1px_0_rgba(255,255,255,0.95)] sm:right-6"
             >
               <div className="mb-2.5 flex items-center justify-between border-b border-blue-100 px-2 pb-2">
                 <span className="text-xs font-semibold tracking-wider text-blue-800 uppercase">Navigation</span>
@@ -183,7 +216,7 @@ export default function Navbar() {
               <ul className="space-y-1.5">
                 {NAV_ROUTES.map((route) => {
                   const active = route.href === activeRoute.href;
-                  const destination = pathname === "/portfolio" ? `/portfolio#${route.id}` : `/#${route.id}`;
+                  const destination = getSectionHref(route.id);
                   return (
                     <li key={route.href}>
                       <Link
