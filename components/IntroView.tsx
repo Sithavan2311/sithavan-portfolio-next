@@ -41,31 +41,25 @@ export default function IntroView() {
                 {PROFILE.intro}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-2.5 sm:flex-nowrap sm:gap-3">
                 <Link
-                  href="/portfolio"
-                  className="interactive-btn inline-flex items-center justify-center gap-2 rounded-full border border-sky-300/60 bg-gradient-to-b from-sky-400 to-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:from-sky-300 hover:to-blue-500"
+                  href="/contact"
+                  className="interactive-btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-sky-300/60 bg-gradient-to-b from-sky-400 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:from-sky-300 hover:to-blue-500"
                 >
-                  <span>Explore Full Portfolio</span>
+                  <span>Contact Me</span>
                   <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/portfolio#projects"
-                  className="interactive-btn inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
+                  className="interactive-btn inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
                 >
                   View Projects
                 </Link>
                 <Link
                   href="/resume"
-                  className="interactive-btn inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
+                  className="interactive-btn inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
                 >
                   View Resume
-                </Link>
-                <Link
-                  href="/contact"
-                  className="interactive-btn inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs hover:bg-white/20"
-                >
-                  Contact Me
                 </Link>
               </div>
 
@@ -135,19 +129,11 @@ export default function IntroView() {
 
       {/* 3D Entry Cards to Explore Portfolio Sections */}
       <section aria-labelledby="intro-sections-heading" className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-blue-200/70 pb-4">
-          <div>
-            <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">Portfolio Overview</p>
-            <h2 id="intro-sections-heading" className="mt-1 text-2xl font-bold tracking-tight text-[#0f294a]">
-              Where would you like to start?
-            </h2>
-          </div>
-          <Link
-            href="/portfolio"
-            className="interactive-link text-sm font-semibold text-blue-700 hover:text-[#0f294a]"
-          >
-            Open full 8-section portfolio →
-          </Link>
+        <div className="border-b border-blue-200/70 pb-4">
+          <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">Portfolio Overview</p>
+          <h2 id="intro-sections-heading" className="mt-1 text-2xl font-bold tracking-tight text-[#0f294a]">
+            Where would you like to start?
+          </h2>
         </div>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -202,6 +188,16 @@ export default function IntroView() {
               Structured resume summary ready to review or print/save as PDF.
             </p>
           </DepthLinkCard>
+        </div>
+
+        <div className="mt-8 flex justify-center">
+          <Link
+            href="/portfolio"
+            className="interactive-btn inline-flex items-center justify-center gap-2 rounded-full border border-blue-800 bg-gradient-to-b from-blue-700 to-[#0f294a] px-7 py-3 text-sm font-semibold text-white hover:from-blue-600 hover:to-blue-900"
+          >
+            <span>Explore Full Portfolio</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     </div>
